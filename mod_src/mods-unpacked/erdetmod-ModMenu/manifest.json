@@ -1,0 +1,21 @@
+{
+  "name": "ModMenu",
+  "namespace": "erdetmod",
+  "version_number": "1.1.0",
+  "description": "Modmeny for erdetspill: slå mods av/på, og bla gjennom, installer og oppdater mods fra GameBanana. Åpnes med MODS på tittelskjermen eller F10.",
+  "website_url": "https://gamebanana.com/games/26094",
+  "dependencies": [],
+  "extra": {
+    "godot": {
+      "authors": ["erdetmod"],
+      "tags": ["mod menu", "gamebanana"],
+      "description_rich": "",
+      "optional_dependencies": [],
+      "load_before": [],
+      "incompatibilities": [],
+      "compatible_mod_loader_version": ["7.0.1"],
+      "compatible_game_version": [],
+      "config_schema": {}
+    }
+  }
+}

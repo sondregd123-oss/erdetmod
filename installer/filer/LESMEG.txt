@@ -1,0 +1,89 @@
+erdetmod 1.1.0 – Godot Mod Loader + modmeny for erdetspill
+==========================================================
+
+erdetmod setter opp Godot Mod Loader (GML) 7.0.1 i erdetspill, sånn at vanlige
+GML-mods (som ErdetSpeedrun på GameBanana) virker, og legger til en modmeny
+som henter mods rett fra GameBanana: https://gamebanana.com/games/26094
+
+Wiki for GML: https://wiki.godotmodding.com
+
+
+INSTALLERE
+----------
+Kjør erdetmod-1.1.0.msi (eller «Installer erdetmod.bat» fra zip-en).
+Installeren finner erdetspill selv, setter opp modloaderen og laster ned
+ErdetShader fra forfatterens GitHub. Start så erdetspill fra Steam som vanlig.
+
+Slå av alle mods: dobbeltklikk mods_AV.bat i spillmappa.   Slå på igjen: mods_PA.bat.
+Spillets egne filer (erdetspill.pck/.exe) blir aldri endret.
+
+
+AVINSTALLERE
+------------
+I spillet: Innstillinger -> Mods -> «Avinstaller erdetmod». Spillet lukkes,
+erdetmod fjernes, og spillet starter igjen uten mods.
+Eller: Innstillinger -> Apper i Windows, eller «Avinstaller erdetmod.bat».
+Andre mods du har i mods-mappa blir liggende.
+
+
+MODMENYEN
+---------
+Åpne den med MODS på tittelskjermen, F10 hvor som helst, eller
+Innstillinger -> Mods -> «Åpne modmenyen».
+
+  Mine mods   – PÅ/AV for hver mod (lagres i GML sin brukerprofil), slett, se etter oppdateringer.
+  GameBanana  – bla gjennom, søk og installer erdetspill-mods med ett klikk.
+
+Endringer trer i kraft når spillet startes på nytt – trykk «Start på nytt».
+
+Mods kan kjøre kode på PC-en din. Installer bare mods du stoler på.
+
+Manuelt: legg mod-zip-filer rett i mods-mappa.
+Bare ekte GML-mods (med mods-unpacked/<Navn>/manifest.json i zip-en) kan installeres.
+Hele ombygde kopier av spillet (som ErDetNifst) må fortsatt installeres manuelt etter
+instruksjonene på GameBanana-siden deres.
+
+
+CREDITS
+-------
+ErdetShader – laget av Monkamon (Simonkamon11) og ManjaFrons.
+  https://github.com/Simonkamon11/ErdetspillShaderMod
+  erdetmod tar ikke med selve moden, men laster den ned fra GitHub-en deres
+  når du installerer. Innstillingene finner du under Innstillinger -> Shader,
+  og F2 skjuler HUD-en.
+Godot Mod Loader – GodotModding-teamet, https://github.com/GodotModding/godot-mod-loader
+ErdetSpeedrun og andre mods på GameBanana – sine respektive forfattere.
+
+
+LAGE EN MOD
+-----------
+erdetspill bruker vanlige Godot Mod Loader-mods. Se wikien over for alle detaljer.
+
+Zip-fila skal se slik ut:
+
+  DittNavn-ModNavn-1.0.0.zip
+  └── mods-unpacked/
+      └── DittNavn-ModNavn/            <- må være «namespace-name» fra manifest.json
+          ├── manifest.json
+          ├── mod_main.gd              <- extends Node, kjøres når spillet starter
+          └── extensions/...           <- script extensions (valgfritt)
+
+Nyttig i mod_main.gd:
+  ModLoaderMod.install_script_extension(sti)   – utvid et av spillets skript, også autoloads
+  ModLoaderMod.extend_scene(scene, funksjon)   – endre en scene når den lastes
+  ModLoaderMod.add_translation(sti)
+  GameManager, SpeedrunTimer, SaveManager ...  – spillets egne autoloads kan brukes direkte
+
+Viktig for erdetspill:
+  * Fra 1.1.0 lastes GML før spillets autoloads, så script extensions av
+    GameManager osv. virker (ErdetShader bruker dette).
+  * Spillversjonen sjekkes ikke, så "compatible_game_version" kan være [].
+  * Bruk Godot 4.6 (samme som spillet) når du lager mods.
+  * Ikke legg ved filer som er tatt ut av spillet – del bare ting du har laget selv.
+
+
+ETTER EN SPILLOPPDATERING
+-------------------------
+Modmenyen oppdager selv når spillet er oppdatert, lager filene i godot/-mappa og
+override.cfg på nytt, og ber deg starte på nytt (det kan hende du må starte to ganger).
+Hvis spillet fortsatt ikke virker: kjør mods_AV.bat for å spille uten mods.

@@ -1,0 +1,4 @@
+msi_bygg/
+*.msi
+erdetmod-installer-*.zip
+*.part
